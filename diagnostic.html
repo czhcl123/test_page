@@ -445,18 +445,19 @@ function setupWaitlistForm(formId, successId) {
     const originalLabel = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Joining...';
-    fetch('https://formsubmit.co/ajax/mltph2025@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
+        access_key: '294012b3-d547-4919-a041-a7803e90afe0',
         email: email,
-        _subject: 'New NC GC waitlist signup',
-        _template: 'table'
+        subject: 'New NC GC waitlist signup',
+        from_name: 'NC GC Diagnostic'
       })
     })
       .then(function(r) { return r.json(); })
       .then(function(data) {
-        if (data && String(data.success) === 'true') {
+        if (data && data.success === true) {
           form.style.display = 'none';
           success.style.display = 'block';
         } else {
