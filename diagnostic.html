@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free NC GC Business & Law Diagnostic — Open-Book Answer Finder</title>
+<meta name="description" content="Free 10-question diagnostic for the NC Business and Law exam. See how your open-book answer-finding skills hold up across the five tested topics.">
+<!--
+  SEO plan
+  URL slug:        /diagnostic
+  Target keyword:  NC contractor license exam diagnostic / free NC business and law practice test
+  Search intent:   free practice-test — mid-funnel conversion page
+  Role in site:    conversion landing page (scores the visitor, funnels into waitlist for the full question bank)
+-->
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#ffffff; --ink:#1b1e23; --muted:#5c6672; --line:#e7e4dc;
+    --navy:#16324e; --navy-deep:#0f2438; --amber:#96610a;
+  }
+  * { box-sizing: border-box; }
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin:0; padding:0; color:var(--ink); line-height:1.6; background:var(--bg);
+  }
+  a{color:var(--navy)}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px}
+  header.site{border-bottom:1px solid var(--line); background:var(--card)}
+  header.site .wrap{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px}
+  .brand{font-weight:700; color:var(--navy-deep); text-decoration:none; letter-spacing:-.01em}
+  nav{display:flex; flex-wrap:wrap; gap:4px}
+  nav a{font-size:14px; text-decoration:none; color:var(--muted); padding:6px 10px; border-radius:6px}
+  nav a:hover{color:var(--navy); background:#edf7f0}
+  nav a[aria-current="page"]{background:var(--navy); color:#fff}
+
+  .container { padding: 40px 0; }
+  .max-line { max-width: 80ch; }
+
+  h1 { font-size: 32px; font-weight: 700; margin: 0 0 12px 0; letter-spacing: -0.5px; color:var(--navy-deep); }
+  .tagline { font-size: 17px; color: var(--muted); margin: 0 0 20px 0; }
+  .accent { color: var(--amber); }
+
+  .exam-facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px; margin: 32px 0; padding: 24px; border: 1px solid var(--line); background: var(--card); border-radius:10px;
+  }
+  .fact { text-align: center; }
+  .fact .num { font-size: 28px; font-weight: 700; color: var(--amber); display: block; }
+  .fact .label { font-size: 13px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  h2 { font-size: 20px; margin: 40px 0 16px 0; font-weight: 700; color:var(--navy-deep); }
+  p { margin: 0 0 16px 0; }
+
+  .tab-map {
+    display: flex; flex-direction: column; gap: 10px; margin: 32px 0;
+    border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background:var(--card);
+  }
+  .tab-map .tab-header {
+    background: var(--bg); padding: 14px 18px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line);
+    font-weight: 600; font-size: 15px; color: var(--ink);
+  }
+  .tab-map .tab-header.active { background: var(--card); border-color: var(--amber); color: var(--amber); border-bottom-color: transparent; }
+  .tab-map .tab-content { display: none; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .tab-map .tab-content.active { display: block; }
+  .tab-map .topic-count { font-size: 13px; color: var(--muted); font-weight: normal; }
+
+  .quiz { margin: 40px 0; }
+  .question { margin: 0 0 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  .question .q-num { font-size: 13px; color: var(--amber); font-weight: 700; margin-bottom: 8px; }
+  .question .q-text { font-size: 16px; margin-bottom: 14px; font-weight: 500; }
+  .options { display: grid; gap: 8px; }
+  .options label { display: block; padding: 10px 14px; border: 1px solid #d4d4d4; border-radius: 6px; cursor: pointer; transition: all 0.15s; font-size: 14px; }
+  .options label:hover { border-color: var(--amber); background: #fdf4e2; }
+  .options input[type="radio"] { margin-right: 10px; accent-color: var(--amber); }
+  .feedback { margin-top: 12px; padding: 10px 14px; border-radius: 6px; display: none; font-size: 14px; }
+  .feedback.correct { background: #edf7f0; border: 1px solid #bfe3cb; color: #166534; }
+  .feedback.wrong { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+  .btn-primary {
+    display: inline-block; padding: 12px 28px; background: var(--navy); color: #fff;
+    border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer;
+    margin-top: 8px; text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--navy-deep); }
+
+  .results { margin: 40px 0; padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); display: none; }
+  .results h3 { font-size: 20px; margin-top: 0; color:var(--navy-deep); }
+  .results .score { font-size: 48px; font-weight: 800; color: var(--amber); line-height: 1; }
+  .results .pass-msg { font-size: 16px; margin: 8px 0 0 0; }
+  .results ul { margin: 16px 0; padding-left: 20px; }
+  .results li { margin: 6px 0; }
+
+  .waitlist {
+    margin: 48px 0; padding: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  }
+  .waitlist h2 { margin-top: 0; }
+  .waitlist form { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .waitlist input[type="email"] {
+    flex: 1; min-width: 220px; padding: 12px 16px; border: 1px solid #d4d4d4; border-radius: 6px; font-size: 15px;
+  }
+  .waitlist button { padding: 12px 24px; background: var(--navy-deep); color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .waitlist button:hover { background: #4a4a4a; }
+  .waitlist-msg { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+  .tips { margin: 40px 0; }
+  .tips ul { margin: 0; padding-left: 20px; }
+  .tips li { margin: 8px 0; }
+
+  footer.site { margin: 48px 0 20px 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 0; }
+    h1 { font-size: 26px; }
+    .waitlist form { flex-direction: column; }
+    .waitlist input[type="email"] { min-width: auto; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">NC Contractor Exam Guide</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="nc-gc-exam-no-experience.html">No Experience</a>
+      <a href="nc-gc-exam-prep-course.html">Prep Courses</a>
+      <a href="nc-gc-exam-books.html">Books</a>
+      <a href="nc-gc-exam-prep-time.html">Prep Time</a>
+      <a href="diagnostic.html" aria-current="page">Diagnostic</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap container">
+  <header>
+    <h1>NC Contractor License Exam Diagnostic<span class="accent"> — Find the answer, fast</span></h1>
+    <p class="tagline">A free 10-question diagnostic for the NC Business and Law exam. See where your open-book answer-finding skills stand across the five tested topics — before you pay for the real thing.</p>
+  </header>
+
+  <div class="exam-facts">
+    <div class="fact"><span class="num">40</span><span class="label">Questions</span></div>
+    <div class="fact"><span class="num">90</span><span class="label">Minutes</span></div>
+    <div class="fact"><span class="num">70%</span><span class="label">Pass (28/40)</span></div>
+    <div class="fact"><span class="num">$79</span><span class="label">Exam Fee</span></div>
+    <div class="fact"><span class="num">Open</span><span class="label">Book Allowed</span></div>
+  </div>
+
+  <p>The NC contractor exam is open book — but you can't pass by just flipping pages. The real test is <strong>finding the right answer in your reference book within 90 minutes</strong>. This 10-question diagnostic mirrors that open-book reasoning, so you can see which topics you already know cold and which ones will cost you time at the test center.</p>
+
+  <h2>The Five Topics (Question Distribution)</h2>
+  <p>The exam has 40 questions spread across five topics. Click any row to expand it.</p>
+
+  <div class="tab-map">
+    <div class="tab-header active" onclick="openTab(this, 'licensing')">Licensing &amp; Registration <span class="topic-count">21 questions · largest share</span></div>
+    <div class="tab-content active" id="licensing">
+      <p>Covers contractor license applications, classifications, qualifications, renewal, changes, and disciplinary action. This is the heaviest-weighted section — read the licensing chapters of the NASCLA guide first.</p>
+    </div>
+
+    <div class="tab-header" onclick="openTab(this, 'liens')">Liens &amp; Bonds <span class="topic-count">8 questions</span></div>
+    <div class="tab-content" id="liens">
+      <p>Covers construction liens, payment bonds, surety bonds, and subcontractor payment obligations. Memorize the deadlines and dollar thresholds in the NC statutes.</p>
+    </div>
+
+    <div class="tab-header" onclick="openTab(this, 'onecall')">One Call (Pre-Excavation Notice) <span class="topic-count">5 questions</span></div>
+    <div class="tab-content" id="onecall">
+      <p>Covers the notice window required before excavation, marking requirements, and who is responsible. Know the 72-hour rule cold.</p>
+    </div>
+
+    <div class="tab-header" onclick="openTab(this, 'erosion')">Erosion &amp; Sedimentation Control <span class="topic-count">3 questions</span></div>
+    <div class="tab-content" id="erosion">
+      <p>Covers the NC Sedimentation Control Rules, erosion control plans, and site best-management practices.</p>
+    </div>
+
+    <div class="tab-header" onclick="openTab(this, 'subcontractor')">Subcontractor Payments <span class="topic-count">3 questions</span></div>
+    <div class="tab-content" id="subcontractor">
+      <p>Covers the time limits for a general contractor to pay subcontractors, dispute handling, and retainage.</p>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <h2>10-Question Diagnostic</h2>
+    <p>Four options per question. Pick an answer and the explanation appears instantly. Nothing is uploaded — your score stays on this page.</p>
+
+    <div class="question">
+      <div class="q-num">Question 1 · Licensing &amp; Registration</div>
+      <div class="q-text">What is the minimum age to apply for a North Carolina general contractor license?</div>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a">16 years old</label>
+        <label><input type="radio" name="q1" value="b">18 years old</label>
+        <label><input type="radio" name="q1" value="c">21 years old</label>
+        <label><input type="radio" name="q1" value="d">25 years old</label>
+      </div>
+      <div class="feedback correct" id="f1-correct">Correct. Applicants must be at least 18 years old (GS 87-10(a)).</div>
+      <div class="feedback wrong" id="f1-wrong">Incorrect. The correct answer is 18 years old.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 2 · Licensing &amp; Registration</div>
+      <div class="q-text">If a contractor license expires and is not renewed on time, what typically happens?</div>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a">It terminates immediately</label>
+        <label><input type="radio" name="q2" value="b">A grace period applies, allowing renewal with a fee</label>
+        <label><input type="radio" name="q2" value="c">The contractor must retake the exam</label>
+        <label><input type="radio" name="q2" value="d">It converts to an unlicensed status at once</label>
+      </div>
+      <div class="feedback correct" id="f2-correct">Correct. An expired license typically enters a grace period during which it can be renewed with a late fee.</div>
+      <div class="feedback wrong" id="f2-wrong">Incorrect. The correct answer is a grace period allowing renewal with a fee.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 3 · Liens &amp; Bonds</div>
+      <div class="q-text">What is the core purpose of a construction lien?</div>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a">To prevent the owner from selling the property</label>
+        <label><input type="radio" name="q3" value="b">To create a priority claim against the real property for unpaid work</label>
+        <label><input type="radio" name="q3" value="c">To directly seize the owner's bank account</label>
+        <label><input type="radio" name="q3" value="d">To automatically terminate the construction contract</label>
+      </div>
+      <div class="feedback correct" id="f3-correct">Correct. A lien secures a priority claim against the property to ensure payment for work performed.</div>
+      <div class="feedback wrong" id="f3-wrong">Incorrect. The correct answer is a priority claim against the real property.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 4 · One Call (Pre-Excavation Notice)</div>
+      <div class="q-text">Before underground excavation in NC, how far in advance must you notify the NC One Call Center?</div>
+      <div class="options">
+        <label><input type="radio" name="q4" value="a">24 hours</label>
+        <label><input type="radio" name="q4" value="b">48 hours</label>
+        <label><input type="radio" name="q4" value="c">72 hours (3 business days)</label>
+        <label><input type="radio" name="q4" value="d">7 days</label>
+      </div>
+      <div class="feedback correct" id="f4-correct">Correct. The NC One Call Center requires at least 72 hours (3 business days) advance notice.</div>
+      <div class="feedback wrong" id="f4-wrong">Incorrect. The correct answer is 72 hours (3 business days).</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 5 · Erosion &amp; Sedimentation Control</div>
+      <div class="q-text">Under the NC Sedimentation Control Rules, what is the core goal of a site erosion control plan?</div>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a">To speed up the construction schedule</label>
+        <label><input type="radio" name="q5" value="b">To keep sediment and pollutants out of waterways</label>
+        <label><input type="radio" name="q5" value="c">To reduce material costs</label>
+        <label><input type="radio" name="q5" value="d">To waive the construction permit</label>
+      </div>
+      <div class="feedback correct" id="f5-correct">Correct. The core goal is to prevent sediment and pollutants from entering nearby waterways.</div>
+      <div class="feedback wrong" id="f5-wrong">Incorrect. The correct answer is keeping sediment and pollutants out of waterways.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 6 · Subcontractor Payments</div>
+      <div class="q-text">After a general contractor is paid by the owner, when must it typically pay its subcontractors?</div>
+      <div class="options">
+        <label><input type="radio" name="q6" value="a">Immediately, in full</label>
+        <label><input type="radio" name="q6" value="b">Within the contract's stated terms (commonly 7–14 days)</label>
+        <label><input type="radio" name="q6" value="c">In a single payment after project completion</label>
+        <label><input type="radio" name="q6" value="d">No payment is required</label>
+      </div>
+      <div class="feedback correct" id="f6-correct">Correct. Payment is typically due within the contract's stated terms — commonly 7–14 days.</div>
+      <div class="feedback wrong" id="f6-wrong">Incorrect. The correct answer is within the contract's stated terms (commonly 7–14 days).</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 7 · Licensing &amp; Registration</div>
+      <div class="q-text">What is the likely consequence of performing work outside your license classification?</div>
+      <div class="options">
+        <label><input type="radio" name="q7" value="a">Only a small license-fee top-up</label>
+        <label><input type="radio" name="q7" value="b">Disciplinary action, including fines and license revocation</label>
+        <label><input type="radio" name="q7" value="c">Automatic license upgrade</label>
+        <label><input type="radio" name="q7" value="d">No consequence</label>
+      </div>
+      <div class="feedback correct" id="f7-correct">Correct. Working outside your classification can bring disciplinary action, fines, and revocation.</div>
+      <div class="feedback wrong" id="f7-wrong">Incorrect. The correct answer is disciplinary action, fines, and revocation.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 8 · Liens &amp; Bonds</div>
+      <div class="q-text">What is the role of a surety bond in a contractor's license?</div>
+      <div class="options">
+        <label><input type="radio" name="q8" value="a">It covers the contractor's personal medical bills</label>
+        <label><input type="radio" name="q8" value="b">It provides financial protection to owners and subs, backing performance and payment</label>
+        <label><input type="radio" name="q8" value="c">It replaces construction insurance</label>
+        <label><input type="radio" name="q8" value="d">It exempts the contractor from taxes</label>
+      </div>
+      <div class="feedback correct" id="f8-correct">Correct. A bond financially protects owners and subcontractors by backing contract performance and payment.</div>
+      <div class="feedback wrong" id="f8-wrong">Incorrect. The correct answer is financial protection backing performance and payment.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 9 · One Call (Pre-Excavation Notice)</div>
+      <div class="q-text">What can happen if you excavate without notifying the NC One Call Center?</div>
+      <div class="options">
+        <label><input type="radio" name="q9" value="a">Nothing</label>
+        <label><input type="radio" name="q9" value="b">Damage to underground utilities, with liability and fines</label>
+        <label><input type="radio" name="q9" value="c">An automatic construction permit</label>
+        <label><input type="radio" name="q9" value="d">A shorter schedule</label>
+      </div>
+      <div class="feedback correct" id="f9-correct">Correct. Excavating without notice can damage utilities and expose you to liability and fines.</div>
+      <div class="feedback wrong" id="f9-wrong">Incorrect. The correct answer is damage to utilities, with liability and fines.</div>
+    </div>
+
+    <div class="question">
+      <div class="q-num">Question 10 · Erosion &amp; Sedimentation Control</div>
+      <div class="q-text">What is the main purpose of on-site BMPs such as silt fences and sediment basins?</div>
+      <div class="options">
+        <label><input type="radio" name="q10" value="a">Temporary material storage</label>
+        <label><input type="radio" name="q10" value="b">Trapping sediment so it doesn't leave the site and pollute waterways</label>
+        <label><input type="radio" name="q10" value="c">An employee break area</label>
+        <label><input type="radio" name="q10" value="d">Equipment parking</label>
+      </div>
+      <div class="feedback correct" id="f10-correct">Correct. BMPs trap sediment so it doesn't run off-site and pollute nearby waterways.</div>
+      <div class="feedback wrong" id="f10-wrong">Incorrect. The correct answer is trapping sediment so it doesn't pollute waterways.</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="submitQuiz">Submit and see my diagnosis</button>
+
+  <div class="results" id="results">
+    <h3>Your Diagnostic Result</h3>
+    <div class="score" id="scoreText">0 / 10</div>
+    <p class="pass-msg" id="passMsg"></p>
+    <p>Suggested study focus:</p>
+    <ul id="recommendList"></ul>
+    <p>The exam allows reference books. Pre-tab the key chapters in the NASCLA guide, the NC Excavation Safety Guidelines, and the NC Sedimentation Control Rules, then drill "keyword → chapter → page" lookups so you can find answers fast under time pressure.</p>
+    <p class="waitlist-msg" id="waitlistPrompt" style="margin-top: 20px;">Want a heads-up when the full question bank launches? Drop your email and we'll send a preview link before release.</p>
+    <form id="waitlistForm" style="margin-top: 10px;">
+      <input type="email" id="waitlistEmail" placeholder="Your email" required>
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <div class="waitlist-msg" id="waitlistSuccess" style="display:none; color:#166534;">You're on the list — we'll let you know the moment the question bank goes live.</div>
+  </div>
+
+  <div class="waitlist">
+    <h2>Want the full question bank?</h2>
+    <p>We're building a complete open-book answer bank for the NC Business and Law exam, with reference-page citations and speed-lookup tips for every question.</p>
+    <form id="waitlistFormBottom">
+      <input type="email" placeholder="Your email" required>
+      <button type="submit">Join the waitlist</button>
+    </form>
+    <div class="waitlist-msg" id="waitlistSuccessBottom" style="display:none; color:#166534;">You're on the list — we'll let you know the moment the question bank goes live.</div>
+  </div>
+
+  <div class="tips">
+    <h2>Exam Tips</h2>
+    <ul>
+      <li><strong>Open book ≠ no memorizing.</strong> Time is tight, so you can only look up the ones you're unsure of. Knowing your reference book's table of contents is the real skill.</li>
+      <li><strong>Master Licensing &amp; Registration first.</strong> At 21 questions, it's more than half the exam.</li>
+      <li><strong>Memorize the deadlines and dollar amounts.</strong> One Call notice timing, lien deadlines, and subcontractor payment days are all high-frequency.</li>
+      <li><strong>Use permanent tabs, not sticky notes.</strong> PSI rules allow only permanent tabs and highlighting — no removable/sticky tabs and no written notes. Mark the licensing, bond, and erosion-control chapters before test day, then look answers up by keyword.</li>
+      <li><strong>Not sure which books you need?</strong> See our <a href="nc-gc-exam-books.html">books guide</a> and <a href="nc-gc-exam-prep-time.html">study timeline</a>.</li>
+    </ul>
+  </div>
+
+  <footer class="site">
+    This page is for reference only. Exam rules, fees, and reference materials are governed by the official NC Licensing Board for General Contractors and PSI candidate bulletin. Nothing here is legal or professional advice.
+  </footer>
+</div>
+
+<script>
+function openTab(el, id) {
+  document.querySelectorAll('.tab-header').forEach(h => h.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// CORRECTED: Q4 answer is 'c' (72 hours / 3 business days), was incorrectly 'b'.
+const answers = {
+  q1: 'b', q2: 'b', q3: 'b', q4: 'c', q5: 'b',
+  q6: 'b', q7: 'b', q8: 'b', q9: 'b', q10: 'b'
+};
+
+const recommendations = {
+  licensing: 'Licensing & Registration (21 questions): the heaviest topic — read the NASCLA licensing chapters first.',
+  liens: 'Liens & Bonds (8 questions): memorize the NC deadlines and dollar thresholds.',
+  onecall: 'One Call (5 questions): lock in the 72-hour pre-excavation notice rule.',
+  erosion: 'Erosion & Sedimentation Control (3 questions): know the core requirements of the NC Sedimentation Control Rules.',
+  subcontractor: 'Subcontractor Payments (3 questions): learn the time limits for paying subs.'
+};
+
+document.getElementById('submitQuiz').addEventListener('click', function() {
+  let score = 0;
+  const weakTopics = new Set();
+  const topicMap = {
+    q1: 'licensing', q2: 'licensing', q3: 'liens', q4: 'onecall', q5: 'erosion',
+    q6: 'subcontractor', q7: 'licensing', q8: 'liens', q9: 'onecall', q10: 'erosion'
+  };
+
+  for (let i = 1; i <= 10; i++) {
+    const name = 'q' + i;
+    const selected = document.querySelector('input[name="' + name + '"]:checked');
+    const correctFeedback = document.getElementById('f' + i + '-correct');
+    const wrongFeedback = document.getElementById('f' + i + '-wrong');
+
+    if (!selected) {
+      correctFeedback.style.display = 'none';
+      wrongFeedback.style.display = 'none';
+      continue;
+    }
+
+    if (selected.value === answers[name]) {
+      score++;
+      correctFeedback.style.display = 'block';
+      wrongFeedback.style.display = 'none';
+    } else {
+      correctFeedback.style.display = 'none';
+      wrongFeedback.style.display = 'block';
+      weakTopics.add(topicMap[name]);
+    }
+  }
+
+  document.getElementById('scoreText').textContent = score + ' / 10';
+  const passMsg = document.getElementById('passMsg');
+  if (score >= 7) {
+    passMsg.textContent = 'You scored 70% or above — your basics are solid. Keep tightening the weak topics.';
+    passMsg.style.color = '#166534';
+  } else {
+    passMsg.textContent = 'You scored below 70% — study the reference books systematically and drill your weak topics first.';
+    passMsg.style.color = '#991b1b';
+  }
+
+  const list = document.getElementById('recommendList');
+  list.innerHTML = '';
+  if (weakTopics.size === 0) {
+    list.innerHTML = '<li>No obvious weak spots — keep your edge with full-length practice tests.</li>';
+  } else {
+    weakTopics.forEach(function(t) {
+      const li = document.createElement('li');
+      li.textContent = recommendations[t];
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+});
+
+function setupWaitlistForm(formId, successId) {
+  const form = document.getElementById(formId);
+  const success = document.getElementById(successId);
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = form.querySelector('input[type="email"]').value.trim();
+    if (!email) return;
+    form.style.display = 'none';
+    success.style.display = 'block';
+    // Wire this to a real collection endpoint (Creem, Resend, a Google Form, etc.)
+  });
+}
+
+setupWaitlistForm('waitlistForm', 'waitlistSuccess');
+setupWaitlistForm('waitlistFormBottom', 'waitlistSuccessBottom');
+</script>
+</body>
+</html>
