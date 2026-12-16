@@ -441,9 +441,40 @@ function setupWaitlistForm(formId, successId) {
     e.preventDefault();
     const email = form.querySelector('input[type="email"]').value.trim();
     if (!email) return;
-    form.style.display = 'none';
-    success.style.display = 'block';
-    // Wire this to a real collection endpoint (Creem, Resend, a Google Form, etc.)
+    const btn = form.querySelector('button');
+    const originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Joining...';
+    fetch('https://formsubmit.co/ajax/mltph2025@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        _subject: 'New NC GC waitlist signup',
+        _template: 'table'
+      })
+    })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && String(data.success) === 'true') {
+          form.style.display = 'none';
+          success.style.display = 'block';
+        } else {
+          throw new Error((data && data.message) || 'Submission failed');
+        }
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = originalLabel;
+        let err = form.parentNode.querySelector('.waitlist-error');
+        if (!err) {
+          err = document.createElement('div');
+          err.className = 'waitlist-msg waitlist-error';
+          err.style.color = '#991b1b';
+          form.parentNode.insertBefore(err, form.nextSibling);
+        }
+        err.textContent = 'Something went wrong — please try again.';
+      });
   });
 }
 
