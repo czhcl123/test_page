@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free NC GC Business & Law Diagnostic — Open-Book Answer Finder</title>
 <meta name="description" content="Free 10-question diagnostic for the NC Business and Law exam. See how your open-book answer-finding skills hold up across the five tested topics.">
+<link rel="canonical" href="https://czhcl123.github.io/test_page/diagnostic.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NC Contractor Exam Guide">
+<meta property="og:title" content="Free NC Contractor Exam Diagnostic — 10 Business &amp; Law Questions">
+<meta property="og:description" content="Open-book, 10 questions, instant score. See how fast you can find answers across the five tested topics before you pay for the real exam.">
+<meta property="og:url" content="https://czhcl123.github.io/test_page/diagnostic.html">
+<meta property="og:image" content="https://czhcl123.github.io/test_page/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free NC Contractor Exam Diagnostic — 10 Business &amp; Law Questions">
+<meta name="twitter:description" content="Open-book, 10 questions, instant score. Find out where your lookup skills stand.">
+<meta name="twitter:image" content="https://czhcl123.github.io/test_page/og-image.png">
 <!--
   SEO plan
   URL slug:        /diagnostic
@@ -434,6 +447,14 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
   document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
 });
 
+function getLeadSource() {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const raw = p.get('src') || p.get('utm_source') || '';
+    return raw.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 40) || 'direct';
+  } catch (e) { return 'direct'; }
+}
+
 function setupWaitlistForm(formId, successId) {
   const form = document.getElementById(formId);
   const success = document.getElementById(successId);
@@ -452,7 +473,8 @@ function setupWaitlistForm(formId, successId) {
         access_key: '294012b3-d547-4919-a041-a7803e90afe0',
         email: email,
         subject: 'New NC GC waitlist signup',
-        from_name: 'NC GC Diagnostic'
+        from_name: 'NC GC Diagnostic',
+        source: getLeadSource()
       })
     })
       .then(function(r) { return r.json(); })
